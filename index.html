@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ray v. Post River Road LLC — HUD-L-3524-24</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --cream:#F8F6F1;
+  --white:#FFFFFF;
+  --ink:#0F0E0C;
+  --ink2:#1E1C18;
+  --red:#8C1F1A;
+  --red-lt:#F5EEEC;
+  --gold:#A07820;
+  --rule:#D4CFC4;
+  --muted:#7A766C;
+  --sans:'DM Sans',system-ui,sans-serif;
+  --serif:'Playfair Display',Georgia,serif;
+  --mono:'DM Mono','IBM Plex Mono',monospace;
+}
+html{scroll-behavior:smooth;font-size:16px}
+body{font-family:var(--sans);color:var(--ink);background:var(--cream);overflow-x:hidden;line-height:1.65}
+
+/* ── NAV ── */
+#nav{
+  position:fixed;top:0;left:0;right:0;z-index:200;
+  padding:0 48px;height:56px;
+  display:flex;align-items:center;justify-content:space-between;
+  transition:background .3s,box-shadow .3s;
+}
+#nav.scrolled{background:rgba(248,246,241,.96);backdrop-filter:blur(12px);box-shadow:0 1px 0 var(--rule)}
+.nav-logo{
+  font-family:var(--mono);font-size:11px;letter-spacing:2px;
+  text-transform:uppercase;color:var(--muted);
+}
+.nav-links{display:flex;gap:32px;align-items:center}
+.nav-link{
+  font-size:12px;font-weight:500;letter-spacing:.5px;
+  color:var(--muted);text-decoration:none;cursor:pointer;
+  transition:color .2s;
+}
+.nav-link:hover{color:var(--ink)}
+.nav-cta{
+  background:var(--ink);color:var(--cream);
+  padding:8px 20px;border-radius:2px;
+  font-size:12px;font-weight:600;letter-spacing:.5px;
+  text-decoration:none;transition:background .2s;
+}
+.nav-cta:hover{background:var(--red)}
+
+/* ── HERO ── */
+#hero{
+  min-height:100vh;
+  display:flex;flex-direction:column;justify-content:flex-end;
+  padding:0 72px 80px;
+  position:relative;
+  background:var(--ink2);
+  overflow:hidden;
+}
+.hero-bg-lines{
+  position:absolute;inset:0;
+  background:repeating-linear-gradient(
+    90deg,
+    transparent,transparent 120px,
+    rgba(255,255,255,.015) 120px,rgba(255,255,255,.015) 121px
+  );
+}
+.hero-overline{
+  font-family:var(--mono);font-size:11px;letter-spacing:3px;
+  text-transform:uppercase;color:rgba(255,255,255,.35);
+  margin-bottom:32px;
+}
+.hero-headline{
+  font-family:var(--serif);
+  font-size:clamp(48px,7vw,100px);
+  font-weight:900;
+  color:#fff;
+  line-height:1.0;
+  max-width:860px;
+  margin-bottom:40px;
+  letter-spacing:-1px;
+}
+.hero-headline em{font-style:italic;color:rgba(255,255,255,.55)}
+.hero-deck{
+  font-size:17px;color:rgba(255,255,255,.5);
+  max-width:560px;line-height:1.7;margin-bottom:56px;
+  font-weight:300;
+}
+.hero-stats{
+  display:flex;gap:0;
+  border-top:1px solid rgba(255,255,255,.12);
+  padding-top:32px;
+  max-width:700px;
+}
+.h-stat{
+  flex:1;padding-right:40px;
+  border-right:1px solid rgba(255,255,255,.1);
+  margin-right:40px;
+}
+.h-stat:last-child{border-right:none;margin-right:0;padding-right:0}
+.h-stat-n{
+  font-family:var(--serif);font-size:48px;font-weight:900;
+  color:#fff;line-height:1;margin-bottom:6px;
+}
+.h-stat-n.red{color:#E07070}
+.h-stat-l{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,.3);font-family:var(--mono)}
+.hero-scroll{
+  position:absolute;bottom:32px;right:72px;
+  font-family:var(--mono);font-size:10px;letter-spacing:2px;
+  text-transform:uppercase;color:rgba(255,255,255,.25);
+  display:flex;align-items:center;gap:8px;
+}
+.hero-scroll::after{
+  content:'';width:40px;height:1px;background:rgba(255,255,255,.2);
+}
+
+/* ── PULL QUOTE ── */
+.pull-quote-section{
+  padding:100px 72px;
+  background:var(--red);
+  display:flex;align-items:center;gap:64px;
+}
+.pq-rule{width:3px;height:80px;background:rgba(255,255,255,.3);flex-shrink:0}
+.pq-text{
+  font-family:var(--serif);font-size:clamp(22px,3vw,36px);
+  font-style:italic;color:#fff;line-height:1.35;max-width:800px;
+  font-weight:400;
+}
+.pq-cite{
+  font-family:var(--mono);font-size:11px;letter-spacing:1.5px;
+  text-transform:uppercase;color:rgba(255,255,255,.5);
+  margin-top:20px;display:block;
+}
+
+/* ── SECTION WRAPPER ── */
+.s-wrap{padding:100px 72px;max-width:1200px;margin:0 auto}
+.s-wrap.dark{background:var(--ink2);max-width:none;padding:100px 72px}
+.s-wrap.white{background:var(--white);max-width:none;padding:100px 72px}
+.s-inner{max-width:1100px;margin:0 auto}
+
+/* ── SECTION LABEL ── */
+.s-label{
+  display:flex;align-items:center;gap:16px;
+  margin-bottom:48px;
+}
+.s-label-num{
+  font-family:var(--mono);font-size:11px;
+  color:var(--muted);letter-spacing:2px;
+}
+.s-label-rule{flex:1;height:1px;background:var(--rule)}
+.s-label-title{
+  font-family:var(--mono);font-size:11px;letter-spacing:2px;
+  text-transform:uppercase;color:var(--muted);
+}
+
+/* ── HEADLINES ── */
+.display-title{
+  font-family:var(--serif);
+  font-size:clamp(32px,4vw,56px);
+  font-weight:700;line-height:1.1;
+  color:var(--ink);margin-bottom:24px;
+  letter-spacing:-.5px;
+}
+.display-title.light{color:#fff}
+.lead{
+  font-size:18px;color:var(--muted);
+  line-height:1.7;max-width:640px;margin-bottom:48px;
+  font-weight:300;
+}
+
+h2{
+  font-family:var(--serif);font-size:22px;font-weight:700;
+  color:var(--ink);margin:48px 0 16px;
+  padding-bottom:12px;border-bottom:1px solid var(--rule);
+}
+h3{
+  font-family:var(--sans);font-size:13px;font-weight:600;
+  text-transform:uppercase;letter-spacing:1px;
+  color:var(--muted);margin:24px 0 8px;
+}
+p{margin-bottom:16px;line-height:1.75;font-size:16px}
+ul,ol{margin:12px 0 20px 24px}
+li{margin-bottom:8px;line-height:1.65;font-size:16px}
+strong{font-weight:600}
+.ev{font-family:var(--mono);font-size:12px;background:#EEEAE0;border:1px solid #D4CFC4;padding:1px 7px;border-radius:2px;color:var(--muted);margin:0 2px}
+
+/* ── STATS GRID ── */
+.stats-grid{
+  display:grid;grid-template-columns:repeat(5,1fr);gap:1px;
+  background:var(--rule);border:1px solid var(--rule);
+  margin:48px 0;
+}
+.sg-cell{
+  background:var(--white);padding:32px 24px;text-align:center;
+}
+.sg-n{
+  font-family:var(--serif);font-size:40px;font-weight:900;
+  color:var(--ink);line-height:1;margin-bottom:8px;
+}
+.sg-n.red{color:var(--red)}.sg-n.gold{color:var(--gold)}
+.sg-l{font-family:var(--mono);font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted)}
+
+/* ── TWO-COL ── */
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start}
+.two-col.wide{grid-template-columns:3fr 2fr}
+
+/* ── FACT CARDS ── */
+.fact-cards{display:grid;grid-template-columns:1fr 1fr;gap:2px;background:var(--rule);border:1px solid var(--rule)}
+.fact-card{background:var(--cream);padding:32px 28px}
+.fact-card-label{font-family:var(--mono);font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+.fact-card-title{font-family:var(--serif);font-size:19px;font-weight:700;color:var(--ink);margin-bottom:10px;line-height:1.3}
+.fact-card-body{font-size:14px;color:var(--muted);line-height:1.65}
+
+/* ── CALLOUT ── */
+.callout{
+  border-left:3px solid var(--ink);
+  padding:20px 28px;margin:32px 0;
+  background:var(--white);
+}
+.callout.red{border-color:var(--red);background:var(--red-lt)}
+.callout.gold{border-color:var(--gold);background:#FAF5E8}
+.callout.green{border-color:#2A6B40;background:#EEF7F2}
+.callout-lbl{font-family:var(--mono);font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.callout.red .callout-lbl{color:var(--red)}
+.callout.gold .callout-lbl{color:var(--gold)}
+blockquote{
+  margin:32px 0;padding:24px 32px;
+  border-left:3px solid var(--rule);
+  background:var(--white);
+}
+blockquote em{font-family:var(--serif);font-style:italic;font-size:19px;color:var(--ink);line-height:1.6}
+blockquote cite{display:block;font-family:var(--mono);font-size:11px;color:var(--muted);margin-top:10px;font-style:normal;letter-spacing:.5px}
+
+/* ── TABLE ── */
+table{width:100%;border-collapse:collapse;margin:24px 0;font-size:14px}
+th{background:var(--ink);color:var(--cream);padding:10px 14px;text-align:left;font-family:var(--mono);font-size:10px;letter-spacing:1.5px;text-transform:uppercase;font-weight:500}
+td{padding:12px 14px;border-bottom:1px solid var(--rule);vertical-align:top;line-height:1.55}
+tr:nth-child(even) td{background:rgba(0,0,0,.02)}
+
+/* ── ACCORDION ── */
+.accord{border-top:1px solid var(--rule)}
+.accord-item{border-bottom:1px solid var(--rule)}
+.accord-hdr{
+  display:flex;align-items:center;gap:16px;padding:20px 0;
+  cursor:pointer;user-select:none;
+  transition:opacity .15s;
+}
+.accord-hdr:hover{opacity:.75}
+.accord-num{
+  font-family:var(--mono);font-size:11px;color:var(--muted);
+  min-width:28px;
+}
+.accord-title{flex:1;font-size:16px;font-weight:500;color:var(--ink)}
+.accord-ico{
+  font-family:var(--mono);font-size:18px;color:var(--muted);
+  transition:transform .25s;line-height:1;
+}
+.accord-item.open .accord-ico{transform:rotate(45deg)}
+.accord-body{
+  display:none;padding:0 0 24px 44px;
+  font-size:15px;line-height:1.75;color:var(--muted);
+}
+.accord-item.open .accord-body{display:block}
+
+/* ── PERSON GRID ── */
+.person-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:2px;background:var(--rule);border:1px solid var(--rule);margin:32px 0}
+.person-card{background:var(--white);padding:28px 24px;transition:background .15s}
+.person-card:hover{background:var(--cream)}
+.person-name{font-family:var(--serif);font-size:19px;font-weight:700;color:var(--ink);margin-bottom:3px}
+.person-role{font-family:var(--mono);font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold);margin-bottom:12px}
+.person-note{font-size:13px;color:var(--muted);line-height:1.6}
+
+/* ── TRANSCRIPT ── */
+.transcript{
+  background:var(--ink);border-radius:4px;overflow:visible;margin:32px 0;
+}
+.t-top{background:#1A1814;padding:14px 20px;border-bottom:1px solid rgba(255,255,255,.08);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.t-top-title{font-family:var(--mono);font-size:12px;color:rgba(255,255,255,.6);letter-spacing:.5px}
+.t-legend{display:flex;gap:16px;flex-wrap:wrap}
+.t-leg{font-family:var(--mono);font-size:10px;display:flex;align-items:center;gap:5px;color:rgba(255,255,255,.4)}
+.t-leg-dot{width:8px;height:8px;border-radius:50%}
+.t-jumps{padding:10px 20px;background:#1A1814;border-bottom:1px solid rgba(255,255,255,.08);display:flex;gap:8px;flex-wrap:wrap}
+.t-jump{background:#272420;border:1px solid rgba(255,255,255,.1);color:rgba(255,255,255,.5);padding:5px 12px;font-size:11px;font-family:var(--mono);cursor:pointer;border-radius:2px;transition:.15s}
+.t-jump:hover{background:rgba(140,31,26,.3);color:#E09090;border-color:rgba(140,31,26,.4)}
+.t-body{padding:16px 20px;overflow-y:auto;max-height:520px;font-family:var(--mono);font-size:12px;line-height:1.8;scroll-behavior:smooth}
+.t-body::-webkit-scrollbar{width:4px}.t-body::-webkit-scrollbar-thumb{background:rgba(255,255,255,.1);border-radius:2px}
+.t-line{padding:1px 0}.t-ts{color:#3A4040;font-size:10px;margin-right:10px}
+.spk-j{color:#5B9BD5}.spk-s{color:#60C878}.spk-l{color:#D4A840}.spk-m{color:#C090D0}.spk-o{color:#7090A8}
+.t-line.hl{background:rgba(140,31,26,.2);border-left:2px solid var(--red);padding-left:8px;border-radius:0 2px 2px 0;margin:2px 0}
+
+/* ── EVIDENCE TABS ── */
+.ev-tabs{display:flex;border-bottom:2px solid var(--rule);margin-bottom:24px;gap:0}
+.ev-tab{padding:10px 24px;font-family:var(--mono);font-size:11px;letter-spacing:1px;text-transform:uppercase;cursor:pointer;border:none;background:none;color:var(--muted);border-bottom:2px solid transparent;margin-bottom:-2px;transition:.15s;font-weight:500}
+.ev-tab.active{color:var(--ink);border-bottom-color:var(--ink)}
+.ev-panel{display:none}.ev-panel.active{display:block}
+.ev-row{
+  display:flex;align-items:flex-start;justify-content:space-between;
+  padding:16px 0;border-bottom:1px solid var(--rule);gap:24px;
+}
+.ev-row-title{font-size:15px;font-weight:500;color:var(--ink);flex:1}
+.badge{font-family:var(--mono);font-size:10px;letter-spacing:1px;text-transform:uppercase;padding:3px 8px;border-radius:2px;white-space:nowrap;font-weight:500}
+.b-g{background:#E8F5EE;color:#1A5A30;border:1px solid #A0D4B4}
+.b-r{background:#F5E8E8;color:#8C1F1A;border:1px solid #D4A0A0}
+.b-gold{background:#F5F0E0;color:#7A5A00;border:1px solid #D4C070}
+.b-bl{background:#E8EEF5;color:#1A3570;border:1px solid #A0B4D4}
+.b-gr{background:#EEEEEC;color:#555;border:1px solid #C4C4C0}
+
+/* ── CLAIM CARDS ── */
+.claim-cards{display:grid;gap:2px;background:var(--rule);border:1px solid var(--rule);margin:32px 0}
+.claim-card{background:var(--white);padding:28px 28px}
+.claim-num{font-family:var(--mono);font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.claim-title{font-family:var(--serif);font-size:18px;font-weight:700;color:var(--ink);margin-bottom:12px;line-height:1.3}
+.claim-body{font-size:14px;color:var(--muted);line-height:1.7}
+
+/* ── CTA ── */
+.cta-section{
+  padding:100px 72px;
+  background:var(--ink);
+  display:flex;align-items:center;justify-content:space-between;gap:48px;
+  flex-wrap:wrap;
+}
+.cta-headline{font-family:var(--serif);font-size:clamp(28px,3.5vw,44px);color:#fff;font-weight:700;max-width:560px;line-height:1.2}
+.cta-buttons{display:flex;gap:12px;flex-wrap:wrap}
+.cta-btn{
+  padding:14px 28px;border-radius:2px;
+  font-family:var(--sans);font-size:14px;font-weight:600;
+  text-decoration:none;transition:.2s;display:inline-block;
+}
+.cta-btn.primary{background:var(--cream);color:var(--ink)}
+.cta-btn.primary:hover{background:#fff}
+.cta-btn.secondary{background:transparent;color:rgba(255,255,255,.7);border:1px solid rgba(255,255,255,.25)}
+.cta-btn.secondary:hover{color:#fff;border-color:rgba(255,255,255,.5)}
+
+/* ── FOOTER ── */
+footer{
+  padding:40px 72px;
+  border-top:1px solid var(--rule);
+  display:flex;align-items:center;justify-content:space-between;
+  flex-wrap:wrap;gap:16px;background:var(--cream);
+}
+.foot-l{font-family:var(--mono);font-size:10px;letter-spacing:1px;color:var(--muted)}
+.foot-r{font-family:var(--mono);font-size:10px;letter-spacing:1px;color:var(--muted);text-align:right}
+
+/* ── SECTION DIVIDERS ── */
+.red-bar{height:3px;background:var(--red);width:48px;margin-bottom:24px}
+
+/* ── SEARCH ── */
+.search-hl{background:#FFF59D;border-radius:2px;padding:0 2px}
+
+/* ── MOBILE ── */
+@media(max-width:900px){
+  #nav{padding:0 24px}
+  .nav-links{display:none}
+  #hero{padding:0 24px 64px}
+  .hero-headline{font-size:clamp(36px,8vw,64px)}
+  .hero-stats{flex-wrap:wrap}
+  .h-stat{min-width:50%;margin-bottom:24px}
+  .pull-quote-section,.s-wrap,.s-wrap.dark,.s-wrap.white,.cta-section{padding:64px 24px}
+  .two-col,.two-col.wide,.fact-cards,.person-grid{grid-template-columns:1fr}
+  .stats-grid{grid-template-columns:repeat(2,1fr)}
+  footer{padding:32px 24px}
+}
+
+/* ── TIMELINE ── */
+.timeline{position:relative;padding:10px 0;margin:24px 0}
+.timeline::before{content:'';position:absolute;left:108px;top:0;bottom:0;width:1px;background:var(--rule)}
+.tl-entry{display:flex;margin-bottom:2px;position:relative}
+.tl-date{min-width:100px;text-align:right;padding-right:20px;padding-top:14px;font-size:11px;color:var(--muted);font-family:var(--mono);line-height:1.3;flex-shrink:0;letter-spacing:.3px}
+.tl-dot{position:absolute;left:101px;top:17px;width:14px;height:14px;border-radius:50%;background:var(--cream);border:2px solid var(--rule);z-index:1;transition:.2s}
+.tl-dot.red{border-color:var(--red);background:var(--red-lt)}
+.tl-dot.gold{border-color:var(--gold);background:#FAF5E8}
+.tl-dot.green{border-color:#2A6B40;background:#EEF7F2}
+.tl-dot.navy{border-color:var(--ink);background:var(--ink)}
+.tl-content{margin-left:36px;padding:6px 0 6px;flex:1}
+.tl-card{background:var(--white);border:1px solid var(--rule);padding:12px 16px;transition:.2s;cursor:pointer}
+.tl-card:hover{border-color:var(--ink);box-shadow:0 2px 8px rgba(15,14,12,.06)}
+.tl-card.expanded{border-color:var(--ink)}
+.tl-tag{display:inline-block;font-size:10px;padding:2px 8px;border-radius:2px;text-transform:uppercase;letter-spacing:.8px;font-weight:500;margin-bottom:6px;font-family:var(--mono)}
+.tag-m{background:var(--red-lt);color:var(--red)}
+.tag-e{background:rgba(15,14,12,.07);color:var(--ink)}
+.tag-p{background:#EEF7F2;color:#2A6B40}
+.tl-title{font-family:var(--sans);font-weight:600;font-size:14px;color:var(--ink);margin-bottom:2px;line-height:1.4}
+.tl-detail{display:none;margin-top:10px;padding-top:10px;border-top:1px solid var(--rule);font-size:13px;line-height:1.7;color:var(--muted)}
+.tl-detail.show{display:block}
+.tl-arrow{float:right;color:var(--muted);font-size:14px;transition:.3s;font-family:var(--mono);margin-left:8px}
+.tl-card.expanded .tl-arrow{transform:rotate(180deg)}
+.tl-link-inline{font-family:var(--mono);font-size:10px;letter-spacing:1px;text-transform:uppercase;color:var(--ink);cursor:pointer;border-bottom:1px solid var(--rule);padding-bottom:1px;transition:.15s;background:none;border-left:none;border-right:none;border-top:none;display:inline}
+.tl-link-inline:hover{color:var(--red);border-color:var(--red)}
+
+
+/* == STATIC TIMELINE == */
+.tl-static-wrap{position:relative;padding:0;margin:24px 0}
+.tl-static-wrap::before{content:'';position:absolute;left:140px;top:0;bottom:0;width:1px;background:var(--rule)}
+.tl-entry-static{display:flex;margin-bottom:2px;align-items:flex-start}
+.tl-date-static{width:140px;min-width:140px;flex-shrink:0;text-align:right;padding-right:16px;padding-top:15px;font-size:11px;color:var(--muted);font-family:var(--mono);line-height:1.3;letter-spacing:.3px}
+.tl-body-static{flex:1;padding:6px 0;position:relative;padding-left:20px}
+.tl-dot-static{position:absolute;left:-6px;top:14px;width:12px;height:12px;border-radius:50%;z-index:1}
+.tl-card-static{background:var(--white);border:1px solid var(--rule);padding:12px 16px;cursor:pointer;transition:border-color .15s}
+.tl-card-static:hover{border-color:var(--ink)}
+.tl-arr-static{float:right;font-family:var(--mono);font-size:14px;color:var(--muted);margin-left:8px;transition:transform .2s;display:inline-block}
+.tl-card-static.tl-open .tl-arr-static{transform:rotate(45deg)}
+.tl-detail-static{display:none;margin-top:10px;padding-top:10px;border-top:1px solid var(--rule);font-size:13px;line-height:1.7;color:var(--muted)}
+.tl-card-static.tl-open .tl-detail-static{display:block}
+
+
+/* ?? PRINT ?? */
+@media print {
+  * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+  #auth-gate { display: none !important; }
+  nav, .nav-links, .cta-btn, .t-jumps, .nav-cta { display: none !important; }
+  body { background: #fff !important; color: #000 !important; font-size: 11pt; }
+  .s-wrap { border: none !important; page-break-inside: avoid; }
+  .s-wrap.dark { background: #1a1a1a !important; color: #fff !important; }
+  .transcript { background: #111 !important; }
+  .t-line { page-break-inside: avoid; }
+  .accord-body { display: block !important; }
+  .tl-card-static { page-break-inside: avoid; }
+  .person-grid { grid-template-columns: repeat(2,1fr) !important; }
+  footer { display: none; }
+  h2 { page-break-after: avoid; }
+  .callout { page-break-inside: avoid; }
+}
+</style>
+<style>
+@media print {
+  * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+  #auth-gate { display: none !important; }
+  nav, .nav-links, .cta-btn, .nav-cta { display: none !important; }
+  .accord-body { display: block !important; }
+  .tl-detail-static { display: block !important; }
+  footer { display: none; }
+}
+.tl-detail-static { display: none; padding: 10px 0 4px; font-size: 13px; line-height: 1.7; color: rgba(255,255,255,.5); }
+.tl-card-static.tl-open .tl-detail-static { display: block; }
+.tl-card-static.tl-open > div > span:last-child { transform: rotate(45deg); display: inline-block; }
+.dmg-box { border: 1px solid var(--rule); padding: 20px; text-align: center; }
+.dmg-box.highlight { border-color: var(--gold); background: rgba(212,168,64,.04); }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <div class="nav-logo">Ray v. Post River Road LLC</div>
+  <div class="nav-links">
+    <span class="nav-link" onclick="navTo('s-overview')">Overview</span>
+    <span class="nav-link" onclick="navTo('s-timeline')">Timeline</span>
+    <span class="nav-link" onclick="navTo('s-people')">Key People</span>
+    <span class="nav-link" onclick="navTo('s-evidence')">Evidence</span>
+    <span class="nav-link" onclick="navTo('s-damages')">Damages</span>
+    <a href="binder-civil.pdf" target="_blank" class="nav-cta" style="background:rgba(40,120,70,.3);border-color:rgba(60,180,100,.4);margin-right:8px">⬇ Filing Binder</a>
+    <a href="mailto:sr3768@columbia.edu?subject=Ray v. Post River Road — Consultation" class="nav-cta">Contact Sara Ray</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div id="hero">
+  <div class="hero-content">
+    <div class="hero-label">HUD-L-3524-24 &nbsp;·&nbsp; Hudson County Superior Court &nbsp;·&nbsp; Consumer Fraud Act</div>
+    <h1 class="hero-title">Ray v. Post River Road LLC et al.</h1>
+    <p class="hero-sub">Three years of concealment. One lease transfer. $774,000 in damages.</p>
+    <div class="hero-stats">
+      <div class="hero-stat"><span class="hero-stat-num" id="hero-days">—</span><span class="hero-stat-lbl">Days Since Move-In</span></div>
+      <div class="hero-stat"><span class="hero-stat-num">$774K+</span><span class="hero-stat-lbl">CFA Treble Damages</span></div>
+      <div class="hero-stat"><span class="hero-stat-num">May 15</span><span class="hero-stat-lbl">Discovery Closes</span></div>
+      <div class="hero-stat"><span class="hero-stat-num">Pre-Arb</span><span class="hero-stat-lbl">Case Status</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- OVERVIEW -->
+<div class="s-wrap cream" id="s-overview">
+<div class="s-inner">
+  <div class="s-label"><span class="s-label-num">01</span><span class="s-label-rule"></span><span class="s-label-title">Case Overview</span></div>
+  <div class="display-title">What happened.</div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:48px;margin-top:40px">
+    <div>
+      <div style="font-family:var(--mono);font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-bottom:16px">The Fraud</div>
+      <p style="font-size:15px;line-height:1.75;color:var(--muted)">Sara Ray moved into Unit 424 at The Duchess in October 2020 — a rear-facing apartment directly overlooking the Palisades cliff face. Defendants Post River Road LLC and Duchess NJ LLC never disclosed that the cliff was unstable, actively monitored, and periodically shedding rock.</p>
+      <p style="font-size:15px;line-height:1.75;color:var(--muted);margin-top:16px">Building manager Andrew Dytyniak admitted on tape he received <strong>"weekly updates"</strong> on the rockwall throughout Sara's tenancy. A September 2023 police report documents a rockfall. Defendants quietly engaged a geotechnical engineering firm. Sara was never warned.</p>
+      <p style="font-size:15px;line-height:1.75;color:var(--muted);margin-top:16px">On December 11, 2023, a major rockfall occurred. Defendants evacuated other residents. They did not warn Sara. Four days later they transferred her to Unit 1101 at a $1,434/month rent increase — presenting it as routine. She signed without knowing a rockfall had just occurred at the rear of the building.</p>
+      <p style="font-size:15px;line-height:1.75;color:var(--muted);margin-top:16px">The defendants’ own consultant (ALC) documented <em>"small rock releases for years noted by owner."</em> A November 28, 2023 Duchess email — found in Sara’s Gmail, <strong>not produced in discovery</strong> — confirms the engineering team was engaged in the precise period defendants were ordered to produce. The federal case (2:24-cv-09314) contains sworn statements directly contradicting defendants’ RFA denials.</p>
+    </div>
+    <div>
+      <div style="font-family:var(--mono);font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-bottom:16px">The Damages</div>
+      <p style="font-size:15px;line-height:1.75;color:var(--muted)">Sara paid full rent on a unit defendants knew was exposed to a documented rockfall hazard — for over three years. That rent, trebled under the New Jersey Consumer Fraud Act, forms the core of her damages claim.</p>
+      <p style="font-size:15px;line-height:1.75;color:var(--muted);margin-top:16px">When harassment by neighbor Mukamal — enabled by management’s failure to act — made Unit 1101 uninhabitable, Sara was constructively evicted. She paid $59,581 in relocation costs across two moves.</p>
+      <p style="font-size:15px;line-height:1.75;color:var(--muted);margin-top:16px">The mandatory valet service damaged her VW. She needed a Tesla Model Y replacement lease (~$19K). Defendants withheld her security deposit. She paid $44,342 in attorney fees before going pro se.</p>
+      <div class="callout gold" style="margin-top:24px"><div class="callout-lbl">CFA Mandate</div>The NJ Consumer Fraud Act mandates treble damages on economic losses. Defendants face a <strong>$774,000+</strong> ceiling with no judicial discretion to reduce. Sara asked $600,000 — a $174K discount from the statutory ceiling.</div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- TIMELINE -->
+<div class="s-wrap dark" id="s-timeline">
+<div class="s-inner">
+  <div class="s-label" style="--rule:rgba(255,255,255,.15)">
+    <span class="s-label-num" style="color:rgba(255,255,255,.3)">02</span>
+    <span style="flex:1;height:1px;background:rgba(255,255,255,.12)"></span>
+    <span class="s-label-title" style="color:rgba(255,255,255,.3)">Timeline</span>
+  </div>
+  <div class="display-title light">Three years of concealment.</div>
+  <div id="tl-civil" class="tl-static-wrap" style="margin-top:48px"></div>
+</div>
+</div>
+
+<!-- KEY PEOPLE -->
+<div class="s-wrap cream" id="s-people">
+<div class="s-inner">
+  <div class="s-label"><span class="s-label-num">03</span><span class="s-label-rule"></span><span class="s-label-title">Key People</span></div>
+  <div class="display-title">The parties.</div>
+  <div class="person-grid" style="margin-top:40px">
+    <div class="person-card"><div class="person-name">Sara Ray</div><div class="person-role">Plaintiff — Pro Se</div><div class="person-note">Former McKinsey consultant; business transformation professional at a major telecom. Federal security clearance holder. Tenant at The Duchess Oct 2020–Aug 2024. Pro se since October 2025. sr3768@columbia.edu · (732) 429-7793</div></div>
+    <div class="person-card"><div class="person-name">Hon. Jane L. Weiner</div><div class="person-role">Presiding Judge — Hudson County Superior Court</div><div class="person-note">Assigned to HUD-L-3524-24. Issued Consent Order Jan 23, 2026. Denied sanctions Apr 10 but ordered 5 specific production items. Validated Sara’s engineering evidence and deposition position on the record at the April 10 hearing.</div></div>
+    <div class="person-card"><div class="person-name">Mark Trokan</div><div class="person-role">Lead Defense Counsel — GRSM</div><div class="person-note">Gordon Rees Scully Mansukhani LLP. mtrokan@grsm.com. Filed deficient discovery repeatedly. Admitted on record he had the Hoboken Point Notice to Cease but claimed it was misfiled. Committed to RFA responses by Apr 14, 2026.</div></div>
+    <div class="person-card"><div class="person-name">Max R. Hermann</div><div class="person-role">Defense Counsel — GRSM</div><div class="person-note">Gordon Rees Scully Mansukhani LLP. mhermann@grsm.com. On all pleadings. Note: Luis Ayala departed GRSM March 2026 — remove from all future service.</div></div>
+    <div class="person-card"><div class="person-name">Post River Road LLC</div><div class="person-role">Primary Defendant — Owner/Operator</div><div class="person-note">Owner/operator of The Duchess, 100 River Road, Edgewater NJ. Ultimate parent: Post Brothers (Matthew and Michael Pestronk, principals). Also operating as Post River Road Urban Renewal LLC in federal case 2:24-cv-09314. Management software: Yardi Voyager.</div></div>
+    <div class="person-card"><div class="person-name">Duchess NJ LLC</div><div class="person-role">Co-Defendant — Property Management</div><div class="person-note">Property management entity for The Duchess. Responsible for day-to-day building operations including maintenance, tenant communications, and rockwall monitoring — all of which were deliberately withheld from Sara during her tenancy.</div></div>
+    <div class="person-card"><div class="person-name">Post Commercial Real Estate</div><div class="person-role">Co-Defendant — Commercial Arm</div><div class="person-note">Commercial arm of the Post Brothers enterprise. Named defendant in HUD-L-3524-24. Part of the corporate structure that owned, managed, and profited from The Duchess throughout Sara’s tenancy.</div></div>
+    <div class="person-card"><div class="person-name">Andrew Dytyniak</div><div class="person-role">Duchess Building Manager — Key Witness</div><div class="person-note">Admitted on video tape he received weekly updates on the rockwall condition throughout Sara’s tenancy. Had continuous actual knowledge of the hazard. Did not warn Sara despite monitoring the cliff situation for years.</div></div>
+    <div class="person-card"><div class="person-name">Yvette Stewart-Glimp</div><div class="person-role">SVP Property Management — Key Admission</div><div class="person-note">Confirmed in writing Sara would face no break-lease fees: "We understand and we are so sorry... You will not be charged any break lease fees." Key written admission of management failure and constructive eviction by the senior management official.</div></div>
+    <div class="person-card"><div class="person-name">Geoffrey T. Mott, Esq.</div><div class="person-role">Former Attorney — Withdrew Oct 2025</div><div class="person-note">Filed complaint Sept 2024. Withdrew Oct 9, 2025 after billing $44,342 across civil and municipal cases. Missed discovery; used 4 undisclosed billers including Samuel Miller ($5,683 undisclosed). Subject of separate fee arbitration VC-2025-0443F.</div></div>
+  </div>
+</div>
+</div>
+
+<!-- EVIDENCE & CLAIMS -->
+<div class="s-wrap dark" id="s-evidence">
+<div class="s-inner">
+  <div class="s-label" style="--rule:rgba(255,255,255,.15)">
+    <span class="s-label-num" style="color:rgba(255,255,255,.3)">04</span>
+    <span style="flex:1;height:1px;background:rgba(255,255,255,.12)"></span>
+    <span class="s-label-title" style="color:rgba(255,255,255,.3)">Evidence &amp; Claims</span>
+  </div>
+  <div class="display-title light">They knew. They concealed. They profited.</div>
+  <div class="accord" style="margin-top:48px">
+    <div class="accord-item">
+      <div class="accord-hdr" onclick="this.parentElement.classList.toggle('open')">
+        <span class="accord-num" style="color:rgba(255,255,255,.3)">01</span>
+        <span class="accord-title" style="color:rgba(255,255,255,.8)">Actual Notice — Rockfalls Predating Sara’s Tenancy</span>
+        <span class="accord-ico" style="color:rgba(255,255,255,.3)">+</span>
+      </div>
+      <div class="accord-body" style="color:rgba(255,255,255,.6)">Defendants had actual notice of the rockfall hazard long before Sara moved in. Their own consultant ALC documented “small rock releases for years noted by owner.” A September 2023 police report records a rockfall during Sara’s tenancy. Building manager Dytyniak admitted on tape he received “weekly updates” on the rockwall. A November 28, 2023 Duchess email confirms “skilled geotechnical engineering team actively engaged” — within the discovery period defendants were ordered to produce. This email was not produced by defendants. Sara found it in her own Gmail.</div>
+    </div>
+    <div class="accord-item" style="border-color:rgba(255,255,255,.08)">
+      <div class="accord-hdr" onclick="this.parentElement.classList.toggle('open')">
+        <span class="accord-num" style="color:rgba(255,255,255,.3)">02</span>
+        <span class="accord-title" style="color:rgba(255,255,255,.8)">Dec 11, 2023 Rockfall — Selective Evacuation</span>
+        <span class="accord-ico" style="color:rgba(255,255,255,.3)">+</span>
+      </div>
+      <div class="accord-body" style="color:rgba(255,255,255,.6)">On December 11, 2023, a major rockfall occurred at the rear of The Duchess. Defendants evacuated other residents from exposed units. Sara Ray, in Unit 424 directly below the cliff, was NOT warned, NOT evacuated, and NOT contacted. She continued living there. Four days later she was offered a transfer to Unit 1101 — presented as routine, with no safety disclosure. She signed without knowing a rockfall had just occurred.</div>
+    </div>
+    <div class="accord-item" style="border-color:rgba(255,255,255,.08)">
+      <div class="accord-hdr" onclick="this.parentElement.classList.toggle('open')">
+        <span class="accord-num" style="color:rgba(255,255,255,.3)">03</span>
+        <span class="accord-title" style="color:rgba(255,255,255,.8)">Dec 13 Safety Email — No Response</span>
+        <span class="accord-ico" style="color:rgba(255,255,255,.3)">+</span>
+      </div>
+      <div class="accord-body" style="color:rgba(255,255,255,.6)">On December 13, 2023 — two days after the major rockfall — Sara emailed building management with safety concerns. Defendants did not respond. They did not disclose the rockfall. They did not offer relocation on safety grounds. They proceeded with her lease transfer four days later, collecting a $1,434/month rent increase, without any disclosure of what had just occurred at the rear of the building.</div>
+    </div>
+    <div class="accord-item" style="border-color:rgba(255,255,255,.08)">
+      <div class="accord-hdr" onclick="this.parentElement.classList.toggle('open')">
+        <span class="accord-num" style="color:rgba(255,255,255,.3)">04</span>
+        <span class="accord-title" style="color:rgba(255,255,255,.8)">Nov 28 Gmail Evidence — Withheld from Discovery</span>
+        <span class="accord-ico" style="color:rgba(255,255,255,.3)">+</span>
+      </div>
+      <div class="accord-body" style="color:rgba(255,255,255,.6)">Sara’s Gmail contains a November 28, 2023 Duchess email confirming a “skilled geotechnical engineering team actively engaged” — covering the Sept–Dec 2023 period defendants were specifically ordered to produce in discovery. Defendants did not produce this email. Sara found it herself. This is direct evidence of a discovery violation and demonstrates defendants had active knowledge of the hazard in the exact period they claim no notice existed.</div>
+    </div>
+    <div class="accord-item" style="border-color:rgba(255,255,255,.08)">
+      <div class="accord-hdr" onclick="this.parentElement.classList.toggle('open')">
+        <span class="accord-num" style="color:rgba(255,255,255,.3)">05</span>
+        <span class="accord-title" style="color:rgba(255,255,255,.8)">Consent Order Non-Compliance — Pattern of Discovery Abuse</span>
+        <span class="accord-ico" style="color:rgba(255,255,255,.3)">+</span>
+      </div>
+      <div class="accord-body" style="color:rgba(255,255,255,.6)">A 2019 Consent Order (issued Jan 29, 2019) required 4 safety measures — fence, trench, drainage, detention — none ever installed. Confirmed by Township Engineer Chewcaskie letter (Fed Doc 6-3). Building was non-compliant throughout Sara’s entire tenancy. In the civil litigation, defendants had their answer stricken in August 2025 for discovery failure, had it restored, then violated the January 2026 Consent Order. Three separate judicial interventions compelling basic discovery.</div>
+    </div>
+    <div class="accord-item" style="border-color:rgba(255,255,255,.08)">
+      <div class="accord-hdr" onclick="this.parentElement.classList.toggle('open')">
+        <span class="accord-num" style="color:rgba(255,255,255,.3)">06</span>
+        <span class="accord-title" style="color:rgba(255,255,255,.8)">ALC Report Admissions — Defendants’ Own Consultant</span>
+        <span class="accord-ico" style="color:rgba(255,255,255,.3)">+</span>
+      </div>
+      <div class="accord-body" style="color:rgba(255,255,255,.6)">Defendants’ own consultant ALC produced damaging admissions: (1) calls the cliff a “rock cut” — an artificial formation; (2) notes “small rock releases for years noted by owner” — confirming long-term hazard awareness; (3) states parking lot “abuts the rock slope”; (4) indicates IBC H/3 setback requirements are likely violated — the safety setback for structures adjacent to unstable slopes. Admissions from defendants’ own retained expert.</div>
+    </div>
+    <div class="accord-item" style="border-color:rgba(255,255,255,.08)">
+      <div class="accord-hdr" onclick="this.parentElement.classList.toggle('open')">
+        <span class="accord-num" style="color:rgba(255,255,255,.3)">07</span>
+        <span class="accord-title" style="color:rgba(255,255,255,.8)">Federal Case Cross-Reference — Sworn Contradictions</span>
+        <span class="accord-ico" style="color:rgba(255,255,255,.3)">+</span>
+      </div>
+      <div class="accord-body" style="color:rgba(255,255,255,.6)">Post River Road Urban Renewal LLC v. County of Hudson, 2:24-cv-09314-ES-JBC (D.N.J.). Federal Doc 44 paragraph 66: defendants swore “no rockfalls before late 2023” — directly contradicted by the September 2023 police report. County Answer paragraph 68 admits Post Brothers knew of falling rocks for years. Johnson Soils was on-site December 11–22, 2023 per federal record — withheld from Sara’s discovery. Filco contract: $3.66M. These sworn statements directly contradict defendants’ RFA denials.</div>
+    </div>
+    <div class="accord-item" style="border-color:rgba(255,255,255,.08)">
+      <div class="accord-hdr" onclick="this.parentElement.classList.toggle('open')">
+        <span class="accord-num" style="color:rgba(255,255,255,.3)">08</span>
+        <span class="accord-title" style="color:rgba(255,255,255,.8)">RFA False Denials — 6 Provably False Responses</span>
+        <span class="accord-ico" style="color:rgba(255,255,255,.3)">+</span>
+      </div>
+      <div class="accord-body" style="color:rgba(255,255,255,.6)">Sara served 42 Requests for Admission (First Set). Responses received April 13, 2026: 4 full admissions (corporate identity, federal suit). At least 6 responses are provably false: RFA 29 (denial of Dec 13 email phrase — phrase appears in Sara’s own Gmail); RFAs 31–32 (deny Filco/Johnson Soils on-site — contradicted by federal Doc 44 sworn statements); RFAs 16–17 (deny federal injunction content — public court record); RFAs 19–20 (deny NBPD police report 23-097060). Meet-and-confer sent April 13. Motion to compel with R. 4:22-2 cost-shifting pending.</div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- DAMAGES -->
+<div class="s-wrap cream" id="s-damages">
+<div class="s-inner">
+  <div class="s-label"><span class="s-label-num">05</span><span class="s-label-rule"></span><span class="s-label-title">Damages</span></div>
+  <div class="display-title">The math.</div>
+  <div style="margin-top:40px;max-width:700px">
+    <table style="width:100%;border-collapse:collapse;font-size:14px">
+      <thead>
+        <tr style="border-bottom:2px solid var(--ink)">
+          <th style="text-align:left;padding:10px 0;font-family:var(--mono);font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted)">Category</th>
+          <th style="text-align:right;padding:10px 0;font-family:var(--mono);font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted)">Amount</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr style="border-bottom:1px solid var(--rule)"><td style="padding:14px 0;color:var(--ink)">Full tenancy rent — Unit 424 + Unit 1101 (Oct 2020–Aug 2024)</td><td style="text-align:right;padding:14px 0;font-family:var(--mono);color:var(--ink)">$170,894</td></tr>
+        <tr style="border-bottom:1px solid var(--rule)"><td style="padding:14px 0;color:var(--ink)">Relocation costs (two moves incl. Hoboken Point deposit $5,282)</td><td style="text-align:right;padding:14px 0;font-family:var(--mono);color:var(--ink)">$59,581</td></tr>
+        <tr style="border-bottom:1px solid var(--rule)"><td style="padding:14px 0;color:var(--ink)">Property damage — VW valet damage + Tesla replacement lease + security deposit</td><td style="text-align:right;padding:14px 0;font-family:var(--mono);color:var(--ink)">$23,551</td></tr>
+        <tr style="border-bottom:1px solid var(--rule)"><td style="padding:14px 0;color:var(--ink)">Attorney fees — Mott civil portion + pro se estimate</td><td style="text-align:right;padding:14px 0;font-family:var(--mono);color:var(--ink)">$35,022</td></tr>
+        <tr style="border-bottom:1px solid var(--rule)"><td style="padding:14px 0;color:var(--ink)">Emotional distress</td><td style="text-align:right;padding:14px 0;font-family:var(--mono);color:var(--ink)">$97,086</td></tr>
+        <tr style="border-bottom:2px solid var(--ink)"><td style="padding:14px 0;font-weight:700;color:var(--ink)">Total Actual Damages</td><td style="text-align:right;padding:14px 0;font-family:var(--mono);font-weight:700;color:var(--ink)">~$386,134</td></tr>
+        <tr style="background:rgba(212,168,64,.08)"><td style="padding:16px 0;font-weight:700;color:var(--ink)">CFA Treble Damages (3× economic losses)</td><td style="text-align:right;padding:16px 0;font-family:var(--mono);font-weight:700;color:var(--gold);font-size:18px">~$774,000+</td></tr>
+      </tbody>
+    </table>
+    <div class="callout gold" style="margin-top:32px"><div class="callout-lbl">CFA Mandate</div>The New Jersey Consumer Fraud Act mandates treble damages on economic losses once a violation is established. There is no judicial discretion to reduce them. Sara asked $600,000 — $174,000 below the statutory ceiling.</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;margin-top:32px">
+      <div class="dmg-box"><div style="font-family:var(--mono);font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);margin-bottom:8px">Conservative</div><div style="font-family:var(--serif);font-size:24px;font-weight:700;color:var(--ink)">$388K</div><div style="font-size:11px;color:var(--muted);margin-top:4px">Treble on economic only</div></div>
+      <div class="dmg-box highlight"><div style="font-family:var(--mono);font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold);margin-bottom:8px">Settlement Ask</div><div style="font-family:var(--serif);font-size:24px;font-weight:700;color:var(--ink)">$600K</div><div style="font-size:11px;color:var(--muted);margin-top:4px">Sara’s current position</div></div>
+      <div class="dmg-box"><div style="font-family:var(--mono);font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);margin-bottom:8px">CFA Ceiling</div><div style="font-family:var(--serif);font-size:24px;font-weight:700;color:var(--ink)">$774K+</div><div style="font-size:11px;color:var(--muted);margin-top:4px">Full statutory treble</div></div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- CTA -->
+<div class="s-wrap dark" id="s-cta">
+<div class="s-inner" style="text-align:center">
+  <div class="display-title light">Ready to review the full record.</div>
+  <p style="color:rgba(255,255,255,.45);font-size:16px;max-width:560px;margin:16px auto 40px;line-height:1.7">All filings, evidence, and case history are documented. Contact Sara Ray to discuss representation on this Consumer Fraud Act matter.</p>
+  <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+    <a href="mailto:sr3768@columbia.edu?subject=Ray v. Post River Road — Consultation" class="cta-btn primary">Email Sara Ray</a>
+    <a href="tel:7324297793" class="cta-btn secondary">(732) 429-7793</a>
+    <a href="binder-civil.pdf" target="_blank" class="cta-btn secondary" style="border-color:#2A6A4A;color:#4CAF80">⬇ Filing Binder PDF</a>
+    <button onclick="window.print()" class="cta-btn secondary" style="cursor:pointer;font-family:inherit">Print / Save PDF</button>
+  </div>
+</div>
+</div>
+
+<footer>
+  <div class="foot-l">Ray v. Post River Road LLC et al. &nbsp;·&nbsp; HUD-L-3524-24</div>
+  <div class="foot-r">Sara Ray, Pro Se &nbsp;·&nbsp; sr3768@columbia.edu &nbsp;·&nbsp; Confidential</div>
+</footer>
+
+<script>
+
+function navTo(id) {
+  var el = document.getElementById(id);
+  if (!el) { return; }
+  var offset = el.getBoundingClientRect().top + window.pageYOffset - 64;
+  window.scrollTo({top: offset, behavior: "smooth"});
+}
+
+</script>
+<script>
+
+(function() {
+  var d = Math.floor((new Date() - new Date("2020-10-20")) / 86400000);
+  var h = document.getElementById("hero-days");
+  if (h) h.textContent = d.toLocaleString();
+})();
+window.addEventListener("scroll", function() {
+  document.getElementById("nav").classList.toggle("scrolled", window.scrollY > 80);
+});
+
+</script>
+<script>
+
+const TL_CIVIL = [{"date": "Oct 20, 2020", "tag": "c", "tagLabel": "Civil", "dot": "navy", "title": "Sara moves into Unit 424", "detail": "Sara signs lease for Unit 424 at The Duchess, 100 River Road, Edgewater NJ — rear-facing unit directly overlooking the Palisades cliff. Monthly rent: $3,300. Defendants disclose nothing about the cliff hazard or ongoing rockfall monitoring."}, {"date": "2020–2023", "tag": "c", "tagLabel": "Civil", "dot": "", "title": "Full rent paid — $170K+ over four years", "detail": "Rent increases annually: $3,300 (2020) to $3,552 (2021) to $3,681 (2022). Sara pays in full throughout, unaware she is living below an unstable cliff defendants are actively monitoring. Total tenancy rent exceeds $170,000."}, {"date": "Sept 2023", "tag": "e", "tagLabel": "Key Evidence", "dot": "red", "title": "Police report documents rockfall. Sara never warned.", "detail": "Police report filed documenting a rockfall at the property. Defendants have actual, documented notice. Their own consultant ALC notes: small rock releases for years noted by owner. Engineering team quietly engaged. Sara receives no notification, no warning, no offer of relocation."}, {"date": "Nov 28, 2023", "tag": "e", "tagLabel": "Key Evidence", "dot": "red", "title": "Duchess email confirms engineering team engaged — withheld from discovery", "detail": "A Duchess email in Sara's Gmail confirms a skilled geotechnical engineering team was actively engaged covering the Sept-Dec 2023 period defendants were ordered to produce in discovery. Defendants did NOT produce this email. Sara found it herself in her own Gmail account."}, {"date": "Dec 11, 2023", "tag": "e", "tagLabel": "Key Evidence", "dot": "red", "title": "Major rockfall. Neighbors evacuated. Sara not warned.", "detail": "Significant rockfall occurs. Defendants evacuate other residents from exposed units. Sara, in Unit 424 directly below the cliff, is NOT warned, NOT evacuated, NOT contacted. She continues living there. Four days later she is offered a unit transfer with no safety disclosure."}, {"date": "Dec 13, 2023", "tag": "e", "tagLabel": "Key Evidence", "dot": "red", "title": "Sara emails management about safety. No response.", "detail": "Sara emails building management with safety concerns. No response given. Defendants do not disclose the Dec 11 rockfall, do not offer relocation on safety grounds, and proceed with her lease transfer four days later without any disclosure."}, {"date": "Dec 15, 2023", "tag": "c", "tagLabel": "Civil", "dot": "navy", "title": "Transfer to Unit 1101 — 4 days after the rockfall she was never told about", "detail": "Sara signs transfer to Unit 1101 ($5,115/mo) presented as routine. She had no idea a rockfall had just occurred at the rear of her building. Defendants collect a $1,434/mo rent increase. The transfer is a direct product of the rockfall they concealed."}, {"date": "Jan 2024", "tag": "c", "tagLabel": "Civil", "dot": "", "title": "Filco Industries engaged. $3.66M remediation contract.", "detail": "Defendants engage Filco Industries for a $3.66M rockwall remediation project. Johnson Soils Company is on-site Dec 11-22, 2023 per federal court record. Neither contractor nor their work is disclosed to Sara. Filco works on-site through May 2024 while Sara lives in the building."}, {"date": "Feb 2024", "tag": "c", "tagLabel": "Civil", "dot": "", "title": "Mukamal noise harassment begins. Master bedroom unlivable.", "detail": "Neighbor Brian Mukamal begins escalating harassment. His sound system penetrates the shared wall. Sara cannot sleep in the master bedroom once during her entire tenancy at Unit 1101. Management is notified repeatedly in writing. No effective action is taken for months."}, {"date": "Apr 2024", "tag": "c", "tagLabel": "Civil", "dot": "", "title": "Notice to Cease issued to Mukamal — harassment continues", "detail": "Management finally issues a Notice to Cease to Mukamal after months of documented complaints. Harassment continues. Mukamal later submits this same Notice to Cease as his evidence against Sara in the municipal case — he received it for his own conduct toward her."}, {"date": "Jul 3, 2024", "tag": "c", "tagLabel": "Civil", "dot": "gold", "title": "Sara gives notice to vacate. Break-lease fees waived in writing.", "detail": "Sara formally notifies management she will vacate, citing Mukamal harassment and management failure. SVP Yvette Stewart-Glimp responds in writing: We understand and we are so sorry... You will not be charged any break lease fees. This is a key written admission of management failure and constructive eviction."}, {"date": "Aug 12, 2024", "tag": "c", "tagLabel": "Civil", "dot": "red", "title": "Constructive eviction complete. Sara and Manuel move to Hoboken Point.", "detail": "Sara and Manuel relocate to Hoboken Point, 100 Harbor Blvd, Weehawken NJ at $5,907/mo. Total relocation costs: $59,581 including two moves and Hoboken Point deposit of $5,282. Mukamal follows them to the new building — he moves in Aug 30, 2024, 18 days after Sara."}, {"date": "Sept 20, 2024", "tag": "c", "tagLabel": "Civil", "dot": "navy", "title": "Civil complaint filed — HUD-L-3524-24", "detail": "Sara files Ray v. Post River Road LLC et al. in Hudson County Superior Court through attorney Geoffrey Mott. Defendants: Post River Road LLC, Duchess NJ LLC, Post Commercial Real Estate. Claims: Consumer Fraud Act, constructive eviction, failure to maintain safe premises."}, {"date": "Dec 6, 2024", "tag": "c", "tagLabel": "Civil", "dot": "red", "title": "Default entered against all 3 defendants", "detail": "All three defendants fail to respond within the required time. Default entered by the clerk against Post River Road LLC, Duchess NJ LLC, and Post Commercial Real Estate. The pattern of non-response that defines this litigation begins immediately."}, {"date": "Jan 17, 2025", "tag": "c", "tagLabel": "Civil", "dot": "", "title": "Default judgment denied. Default vacated. Answer allowed.", "detail": "Court denies default judgment and vacates default, allowing defendants to file an answer. Defense counsel GRSM appears: Mark Trokan, Luis Ayala (later departed), Max Hermann."}, {"date": "Aug 15, 2025", "tag": "c", "tagLabel": "Civil", "dot": "red", "title": "Defense answer STRICKEN for discovery failure", "detail": "After repeated failures to respond to discovery, Judge Weiner strikes the defense answer. This is the second major default-level event. Defendants demonstrate a pattern of discovery non-compliance that continues through 2026."}, {"date": "Sept 12, 2025", "tag": "c", "tagLabel": "Civil", "dot": "", "title": "Answer restored. Discovery extended to Feb 15, 2026.", "detail": "Court restores the defense answer and extends discovery to February 15, 2026. Third time defendants receive relief after non-compliance. Sara continues litigating around a defense that refuses to produce basic discovery."}, {"date": "Oct 9, 2025", "tag": "c", "tagLabel": "Civil", "dot": "", "title": "Mott withdraws. Sara goes pro se.", "detail": "Attorney Geoffrey Mott withdraws after billing $44,342 across the civil and municipal cases. He missed discovery and used 4 undisclosed billers including Samuel Miller ($5,683 undisclosed). Separate fee arbitration pending (VC-2025-0443F). Sara takes over pro se representation."}, {"date": "Jan 23, 2026", "tag": "c", "tagLabel": "Civil", "dot": "navy", "title": "Consent Order: 11 items due by Feb 23", "detail": "Judge Weiner enters a Consent Order requiring defendants to produce 11 specific items by February 23, 2026. This is the third judicial intervention compelling basic discovery. Defendants violated this Order too."}, {"date": "Feb 23, 2026", "tag": "c", "tagLabel": "Civil", "dot": "red", "title": "Defendants produce deficient discovery. Most items missing.", "detail": "Defendants produce partial, deficient discovery. The majority of the 11 Consent Order items are missing, incomplete, or non-responsive. Sara files a Motion for Sanctions 15 days later."}, {"date": "Mar 10, 2026", "tag": "c", "tagLabel": "Civil", "dot": "navy", "title": "Motion for Sanctions filed pro se", "detail": "Sara files pro se motion for sanctions based on defendants repeated discovery failures and Consent Order non-compliance, supported by a detailed certification identifying each deficiency item by item."}, {"date": "Apr 10, 2026", "tag": "c", "tagLabel": "Civil", "dot": "gold", "title": "Sanctions hearing. 5 production items ordered. Deposition paused.", "detail": "Judge Weiner holds sanctions hearing. No monetary sanctions, but 5 specific items ordered produced. Judge agrees Sara need not appear for deposition until defendants cure production deficiencies. Engineering evidence accepted as sufficient on the record. A significant pro se win on the deposition issue."}, {"date": "Apr 13, 2026", "tag": "e", "tagLabel": "Key Evidence", "dot": "red", "title": "RFA responses: 4 admissions, 6 provably false denials", "detail": "Defendants respond to 42 Requests for Admission. 4 full admissions including corporate identity and the federal suit. At least 6 responses are provably false and contradicted by the federal court record, defendants own documents, and public records. Meet-and-confer letter sent same day."}, {"date": "Apr 14, 2026", "tag": "c", "tagLabel": "Civil", "dot": "", "title": "Trokan RFA deadline — compliance under review", "detail": "Trokan committed at the April 10 hearing to provide full RFA responses by April 14. Monitoring for compliance. If false denials are not corrected, Sara will file a motion to compel amended responses with cost-shifting under R. 4:22-2."}, {"date": "May 15, 2026", "tag": "c", "tagLabel": "Civil", "dot": "red", "title": "Discovery closes — CURRENT DEADLINE", "detail": "Extended discovery closes May 15, 2026. All remaining motions to compel or RFA motions must be filed within weeks. Arbitration rescheduled from April 29 — new date not yet set as of April 2026."}];
+
+function tlToggle(el) {
+  el.classList.toggle("tl-open");
+}
+
+(function() {
+  var container = document.getElementById("tl-civil");
+  if (!container) return;
+  var html = "";
+  for (var i = 0; i < TL_CIVIL.length; i++) {
+    var e = TL_CIVIL[i];
+    var tagClass = e.tag === "e" ? "tag-e" : "tag-m";
+    var dotColor = e.dot === "red" ? "var(--red)" : e.dot === "navy" ? "var(--navy)" : e.dot === "gold" ? "var(--gold)" : "rgba(255,255,255,.2)";
+    html += "<div class=\"tl-entry-static\">";
+    html += "<div class=\"tl-date-static\">" + e.date + "</div>";
+    html += "<div class=\"tl-body-static\">";
+    html += "<div class=\"tl-dot-static\" style=\"position:absolute;left:-6px;top:14px;width:12px;height:12px;border-radius:50%;z-index:1;background:" + dotColor + "\"></div>";
+    html += "<div class=\"tl-card-static\" onclick=\"tlToggle(this)\">";
+    html += "<div style=\"display:flex;align-items:flex-start;gap:10px;justify-content:space-between\">";
+    html += "<div><span class=\"tl-tag " + tagClass + "\" style=\"margin-bottom:6px;display:inline-block\">" + e.tagLabel + "</span><div class=\"tl-title-static\">" + e.title + "</div></div>";
+    html += "<span style=\"font-family:var(--mono);font-size:14px;color:var(--muted);flex-shrink:0;margin-top:2px\">+</span>";
+    html += "</div>";
+    html += "<div class=\"tl-detail-static\">" + e.detail + "</div>";
+    html += "</div></div></div>";
+  }
+  container.innerHTML = html;
+})();
+
+</script>
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+  var PASS = '701S';
+  var stored = sessionStorage.getItem('ray_case_auth');
+  if(stored === PASS) return;
+  // Build gate overlay
+  var overlay = document.createElement('div');
+  overlay.id = 'auth-gate';
+  overlay.style.cssText = 'position:fixed;inset:0;z-index:9999;background:#1E1C18;display:flex;align-items:center;justify-content:center;font-family:system-ui,sans-serif';
+  overlay.innerHTML = `
+    <div style="text-align:center;max-width:360px;padding:48px 40px;background:#141310;border:1px solid #2A2720">
+      <div style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:3px;text-transform:uppercase;color:rgba(255,255,255,.3);margin-bottom:32px">State v. Ray &amp; Caram &nbsp;&middot;&nbsp; Confidential Case File</div>
+      <div style="font-size:28px;font-weight:700;color:#fff;margin-bottom:8px;font-family:Georgia,serif;line-height:1.2">Access Restricted</div>
+      <div style="font-size:13px;color:rgba(255,255,255,.35);margin-bottom:36px;line-height:1.6">This document is confidential and intended for authorized recipients only.</div>
+      <input id="gate-input" type="password" placeholder="Enter access code"
+        style="width:100%;padding:12px 16px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.15);color:#fff;font-size:15px;border-radius:2px;outline:none;margin-bottom:12px;box-sizing:border-box;font-family:system-ui,sans-serif;letter-spacing:3px;text-align:center"
+        onkeydown="if(event.key==='Enter')checkPass()"
+      />
+      <div id="gate-err" style="color:#E07070;font-size:12px;margin-bottom:12px;min-height:18px;font-family:'DM Mono',monospace;letter-spacing:1px"></div>
+      <button onclick="checkPass()" style="width:100%;padding:13px;background:#F8F6F1;color:#0F0E0C;border:none;font-size:13px;font-weight:700;cursor:pointer;border-radius:2px;letter-spacing:.5px;font-family:system-ui,sans-serif">Enter</button>
+      <div style="margin-top:24px;font-size:11px;color:rgba(255,255,255,.2);font-family:'DM Mono',monospace;letter-spacing:1px">Sara Ray, Pro Se &nbsp;&middot;&nbsp; sr3768@columbia.edu</div>
+    </div>`;
+  document.body.appendChild(overlay);
+  document.getElementById('gate-input').focus();
+});
+
+function checkPass(){
+  var val = document.getElementById('gate-input').value;
+  if(val === '701S'){
+    sessionStorage.setItem('ray_case_auth','701S');
+    document.getElementById('auth-gate').remove();
+  } else {
+    document.getElementById('gate-err').textContent = 'Incorrect access code.';
+    document.getElementById('gate-input').value = '';
+    document.getElementById('gate-input').focus();
+  }
+}
+</script>
+</body>
+</html>
